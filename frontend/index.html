@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraWell — Personal AI Fitness &amp; Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTHENTICATION VIEW -->
+  <div id="auth-view" class="auth-view">
+    <div class="auth-glow"></div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        </div>
+        <div>
+          <h1>AuraWell</h1>
+          <p class="muted">Personal AI Fitness &amp; Wellness Assistant</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button class="auth-tab" data-auth-tab="register">Create Account</button>
+        <button class="auth-tab" data-auth-tab="forgot">Reset Password</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-name">Full Name *</label>
+            <input id="reg-name" type="text" required placeholder="Aarav Sharma" />
+          </div>
+          <div class="field">
+            <label for="reg-age">Age Range</label>
+            <select id="reg-age">
+              <option value="">Select age range</option>
+              <option value="18-24">18–24</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45-54">45–54</option>
+              <option value="55+">55+</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-email">Email *</label>
+            <input id="reg-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password * (min 8 chars)</label>
+            <input id="reg-password" type="password" required minlength="8" placeholder="••••••••" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="reg-age-num">Age</label>
+            <input id="reg-age-num" type="number" min="13" max="120" placeholder="28" />
+          </div>
+          <div class="field">
+            <label for="reg-sex">Sex</label>
+            <select id="reg-sex">
+              <option value="">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-activity-level">Activity Level</label>
+            <select id="reg-activity-level">
+              <option value="sedentary">Sedentary</option>
+              <option value="light">Lightly Active</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="active">Active</option>
+              <option value="very_active">Very Active</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="reg-height">Height (cm)</label>
+            <input id="reg-height" type="number" step="0.1" min="90" max="260" placeholder="172" />
+          </div>
+          <div class="field">
+            <label for="reg-weight">Weight (kg)</label>
+            <input id="reg-weight" type="number" step="0.1" min="25" max="350" placeholder="70" />
+          </div>
+          <div class="field">
+            <label for="reg-goal-weight">Goal Weight (kg)</label>
+            <input id="reg-goal-weight" type="number" step="0.1" min="25" max="350" placeholder="66" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-target-date">Target Date</label>
+            <input id="reg-target-date" type="date" />
+          </div>
+          <div class="field">
+            <label for="reg-age">Age Range</label>
+            <select id="reg-age">
+              <option value="">Select age range</option>
+              <option value="18-24">18–24</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45-54">45–54</option>
+              <option value="55+">55+</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-diet">Dietary Preferences (comma-separated)</label>
+            <input id="reg-diet" type="text" placeholder="Vegetarian, High-fiber" />
+          </div>
+          <div class="field">
+            <label for="reg-allergies">Food Allergies</label>
+            <input id="reg-allergies" type="text" placeholder="Peanuts, Shellfish" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-restrictions">Dietary Restrictions</label>
+            <input id="reg-restrictions" type="text" placeholder="Low dairy, No gluten" />
+          </div>
+          <div class="field">
+            <label for="reg-activities">Favourite Activities</label>
+            <input id="reg-activities" type="text" placeholder="Badminton, Walking, Yoga" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-fitness">Fitness Interests</label>
+            <input id="reg-fitness" type="text" placeholder="Strength, Mobility, Cardio" />
+          </div>
+          <div class="field">
+            <label for="reg-goals">General Wellness Goals</label>
+            <input id="reg-goals" type="text" placeholder="Steady energy, Better sleep" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Personal Account</button>
+      </form>
+
+      <!-- Forgot / Reset Password Form -->
+      <div id="forgot-panel" class="auth-form hidden">
+        <form id="forgot-form" class="stack-sm">
+          <div class="field">
+            <label for="forgot-email">Account Email</label>
+            <input id="forgot-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <button type="submit" class="btn btn-secondary btn-full">Request Reset Token</button>
+        </form>
+        <div id="dev-token-banner" class="info-banner hidden"></div>
+        <form id="reset-form" class="stack-sm" style="margin-top: 1rem;">
+          <div class="field">
+            <label for="reset-token">Reset Token</label>
+            <input id="reset-token" type="text" required placeholder="Paste reset token" />
+          </div>
+          <div class="field">
+            <label for="reset-password">New Password (min 8 chars)</label>
+            <input id="reset-password" type="password" required minlength="8" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          </div>
+          <div>
+            <span class="brand-title">AuraWell</span>
+            <span class="brand-sub">AI Wellness</span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-page="assistant">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+          My AI Assistant
+        </button>
+        <button class="nav-item" data-page="food">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          Food Journal
+        </button>
+        <button class="nav-item" data-page="activity">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M10 21l2-6 3 2v4"/><path d="M7 13l4-4 3 2 3-3"/></svg>
+          Activity Tracker
+        </button>
+        <button class="nav-item" data-page="wellness">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          Wellness Tracker
+        </button>
+        <button class="nav-item" data-page="progress">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          Progress
+        </button>
+        <button class="nav-item" data-page="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="nav-item nav-logout">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="topbar-date" class="muted small"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="quick-chat-btn" class="btn btn-yellow btn-sm">✦ Ask AI Assistant</button>
+        </div>
+      </header>
+
+      <main id="page-content" class="page-content">
+        <!-- Dynamic sections rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Food Modal -->
+  <div id="edit-food-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Food Entry</h3>
+        <button class="icon-btn" id="close-food-modal">✕</button>
+      </div>
+      <form id="edit-food-form" class="stack-sm">
+        <input type="hidden" id="edit-food-id" />
+        <div class="field">
+          <label for="edit-food-name">Food Name</label>
+          <input id="edit-food-name" type="text" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="edit-food-meal">Meal Type</label>
+            <select id="edit-food-meal">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snack">Snack</option>
+              <option value="beverage">Beverage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-food-qty">Quantity</label>
+            <input id="edit-food-qty" type="number" step="0.25" min="0.25" max="50" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-food-unit">Serving Unit</label>
+          <input id="edit-food-unit" type="text" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Save &amp; Recalculate Nutrition</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
